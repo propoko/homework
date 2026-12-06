@@ -1,12 +1,12 @@
 {
-  "spider": "https://raw.githubusercontent.com/propoko/yuan/main/pure.jar;md5;c4c004086853d4befc6581baabc4e284",
+  "spider": "https://raw.githubusercontent.com/propoko/homework/main/pure.jar;md5;c4c004086853d4befc6581baabc4e284",
   "sites": [
     {
       "key": "pure",
       "name": "聚合·多线",
       "type": 3,
       "api": "csp_Pure",
-      "jar": "https://raw.githubusercontent.com/propoko/yuan/main/pure.jar;md5;c4c004086853d4befc6581baabc4e284",
+      "jar": "https://raw.githubusercontent.com/propoko/homework/main/pure.jar;md5;c4c004086853d4befc6581baabc4e284",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
