@@ -1,0 +1,17 @@
+{
+  "spider": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/propoko/homework/main/pureK.jar;md5;f58a69df7281ba3ffb04a474e50532b3",
+  "sites": [
+    {
+      "key": "purek",
+      "name": "影视",
+      "type": 3,
+      "api": "csp_PureK",
+      "jar": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/propoko/homework/main/pureK.jar;md5;f58a69df7281ba3ffb04a474e50532b3",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "parses": [],
+  "lives": []
+}
