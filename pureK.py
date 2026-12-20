@@ -857,7 +857,7 @@ def _build_recommend_page(page):
             submitted = len(jobs)
             found = [None] * total
             found_src = [99] * total
-            ex = ThreadPoolExecutor(max_workers=min(max(1, len(jobs)), 24))
+            ex = ThreadPoolExecutor(max_workers=min(max(1, len(jobs)), 36))
             try:
                 fmap = {}
                 for ti, si, wd in jobs:
@@ -1031,12 +1031,22 @@ class Spider(_BaseSpider):
     # ------------------------------------------------------------ 首页
 
     def homeContent(self, filter=False):
+        # 首页「推荐」区（AVBox 桌面端首页顶部焦点位 + 「推荐」分区的数据来源）直接给豆瓣热门第 1 页：
+        # 热门剧集 12 + 热门电影 12，按片名在 3 个源里匹配、命中才输出（与「推荐」分类同一份数据）。
+        items = []
         try:
-            # 首页一开始就并行预热「推荐」，与首页列表抓取共用这 4 秒，点开推荐时通常已就绪
-            _prefetch_recommend_page(1)
-            items = _merge_fast(None, None, 1, 3, 7, 100, 4000)
+            rec = _category_recommend(1)
+            lst = rec.get("list") if isinstance(rec, dict) else None
+            if isinstance(lst, list):
+                items = lst
         except Exception:
             items = []
+        if not items:
+            # 豆瓣拿不到（被限流/网络不通）时兜底回三源最新更新，首页不至于空着
+            try:
+                items = _merge_fast(None, None, 1, 3, 7, 100, 4000)
+            except Exception:
+                items = []
         cls = [{"type_id": "推荐", "type_name": "推荐"}]
         for row in CATS:
             cls.append({"type_id": row[0], "type_name": row[0]})
